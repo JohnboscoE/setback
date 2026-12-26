@@ -1,4 +1,4 @@
-# AGENTS.md — Generator placement Lens (SPECS)
+# AGENTS.md — Setback, a generator placement Lens (SPECS)
 
 Instructions for coding agents working on this repo. Read this file first, then `devpost/design-brief.md` (written by the `plan-lens` skill — the source of truth for design and decisions), then `devpost/harm-and-limits.md`, `devpost/done-criteria.md` and `devpost/day1-probe.md`.
 
@@ -6,7 +6,7 @@ If anything in this file conflicts with a suggestion you are about to make, this
 
 ## What this project is
 
-A Lens for Snap SPECS that checks **where a petrol generator is about to be placed** relative to the openings of the building beside it. It draws the clearance envelope at real size on the ground and up the wall, marks any window, door or vent that falls inside it, and raises a tone as an opening enters the envelope so the warning survives a 32×37° field of view.
+**Setback** is a Lens for Snap SPECS that checks **where a petrol generator is about to be placed** relative to the openings of the building beside it. It draws the clearance envelope at real size on the ground and up the wall, marks any window, door or vent that falls inside it, and raises a tone as an opening enters the envelope so the warning survives a 32×37° field of view.
 
 - Hackathon: **Learn AR with SPECS, Round 3** (Devpost × Snap)
 - Deadline: **25 Jan 2027, 5:00 pm EST**. Target submission: **18 Jan 2027**, leaving a week of edit margin.

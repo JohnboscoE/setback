@@ -1,4 +1,4 @@
-# Done criteria — Generator placement Lens
+# Done criteria — Setback
 
 Written **before** any product code, per the Round 1–2 lesson that "done" has to be something you can check.
 One LEAF scenario per criterion, named after it. A criterion with no scenario is not done.

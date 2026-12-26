@@ -1,4 +1,4 @@
-# Harm and limits — Generator placement Lens
+# Harm and limits — Setback
 
 Worked through before architecture, because the answers constrain the product and not just the code.
 

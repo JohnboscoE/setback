@@ -1,4 +1,4 @@
-# Day-1 probe — Generator placement Lens (Learn AR with SPECS, Round 3)
+# Day-1 probe — Setback (Learn AR with SPECS, Round 3)
 
 Every unknown that would change the design, settled **before** product code.
 Write each answer back into `devpost/design-brief.md` the day it is resolved.
