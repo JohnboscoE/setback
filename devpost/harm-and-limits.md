@@ -39,7 +39,7 @@ The Lens does **not**:
 - certify that a placement is safe
 - model wind, enclosure volume, engine condition or exhaust chemistry
 
-It checks **geometry only** — where this machine sits relative to the openings it has found. Geometry is necessary and not sufficient: the same spot can be lethal with the wind the other way or the engine running rich.
+It checks **geometry only** — where this machine sits relative to the building and the openings it has found, and whether the exhaust direction you set points toward that building. It uses 20 ft (6.1 m), the distance CPSC, NFPA and CDC publish. NIST advises 25 ft (7.6 m). Geometry is necessary and not sufficient: the same spot can be lethal with the wind the other way or the engine running rich.
 
 This paragraph appears in the same words in the README, on the Lens's first screen (criterion C9) and in the Devpost submission text. Not paraphrased in each — the same words.
 
@@ -57,7 +57,8 @@ This assumption goes on the first screen of the README.
 
 These are product decisions, not implementation details:
 
-1. **No green zone. No "safe arc." No affirmative placement recommendation.** The earlier sketch had a safe arc on the ground; it is cut. The envelope is a *violation* envelope, drawn only where a violation exists. → criterion C8.
+1. **No green zone. No "safe arc." No affirmative placement recommendation.** The earlier sketch had a safe arc on the ground; it is cut. → criterion C8.
+   **Clarified 26 Dec 2026 (this previously contradicted `AGENTS.md`):** the 20 ft boundary **is always drawn**, as a thin measured line. A line showing where 20 feet falls is a *measurement*, not an approval, and drawing it only on violation would turn the Lens into an alarm rather than an instrument. What is never drawn is any fill, shading, colour or label on the clear side of that line. Violations are marked on top of the boundary, never by its presence or absence.
 2. **Unscanned is visible.** Where the mesh has not resolved a surface, that region reads as unknown rather than as clear.
 3. **The alarm line is first, not last.** The CO-alarm statement precedes the first placement interaction. → criterion C9.
 4. **Mock labelling is a submission requirement, not a courtesy.** → criterion C10.

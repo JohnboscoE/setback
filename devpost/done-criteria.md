@@ -14,14 +14,15 @@ One LEAF scenario per criterion, named after it. A criterion with no scenario is
 
 ## C1 — An opening inside the envelope is marked on the opening itself
 
-- **Input:** unit placed at pose A; one opening present at bearing 30°, distance 2.1 m from the unit, inside the ⟦VERIFY: envelope radius from Q6⟧ envelope.
+- **Input:** unit placed at pose A; one opening present at bearing 30°, 2.1 m from the unit — inside the 6.1 m (20 ft) envelope.
+- **Rule (Q6, decided 26 Dec 2026):** a violation is any building surface within 6.1 m of the unit. An opening is part of the building, so an opening inside the envelope is always a violation, and is additionally marked as the acute hazard. A wall with no opening is covered by C11.
 - **Expected:** within 1 s, a marker exists and its transform is parented to the opening's surface — not to the camera, not to a screen-space panel.
 - **Scenario:** `c1-opening-inside-envelope-marked`
 - **Mutation:** parent the marker to the camera instead. Scenario must go red on the parent assertion.
 
-## C2 — No opening inside the envelope produces no marker and no tone
+## C2 — No building surface inside the envelope produces no marker and no tone
 
-- **Input:** unit placed at pose B; nearest opening outside the envelope radius.
+- **Input:** unit placed at pose B; nearest building surface, not only the nearest opening, outside the envelope radius; exhaust pointing away from the building.
 - **Expected:** `violationActive == false`, zero markers, tone silent.
 - **Scenario:** `c2-no-violation-silent`
 - **Mutation:** invert the radius comparison. Scenario must go red.
@@ -35,7 +36,7 @@ One LEAF scenario per criterion, named after it. A criterion with no scenario is
 
 ## C4 — The envelope renders at true world scale
 
-- **Input:** envelope configured to ⟦VERIFY: radius from Q6⟧.
+- **Input:** envelope configured to 6.1 m (20 ft), per Q6.
 - **Expected:** measured world-space radius within ±5% of configured, in the environment chosen in Q3.
 - **Scenario:** `c4-envelope-true-scale`
 - **Mutation:** apply a 0.5 scale factor to the envelope root. Scenario must go red.
@@ -74,7 +75,7 @@ One LEAF scenario per criterion, named after it. A criterion with no scenario is
 ## C9 — The limits are stated before any placement UI
 
 - **Input:** cold start.
-- **Expected:** the Lens states it does not replace a CO alarm and does not measure CO, before the first placement interaction is reachable.
+- **Expected:** the Lens states it does not replace a CO alarm, does not measure CO, and uses 20 ft while NIST advises 25 ft, before the first placement interaction is reachable.
 - **Scenario:** `c9-limits-shown-first`
 - **Mutation:** move the notice behind the first interaction. Scenario must go red.
 
@@ -86,6 +87,22 @@ One LEAF scenario per criterion, named after it. A criterion with no scenario is
 - **Mutation:** remove the tag. Scenario must go red.
 - **Why:** SkyHangar declared its hard-coded snapshot openly and placed second. Undeclared mock data is the one unrecoverable submission error.
 
+## C11 — A blank wall inside the envelope is a violation
+
+- **Input:** unit placed 2.1 m from a wall with no opening inside the envelope.
+- **Expected:** `violationActive == true` within 1 s, the nearest part of the wall is marked, the tone comes from that point, and no opening marker exists.
+- **Scenario:** `c11-blank-wall-violates`
+- **Mutation:** measure to openings only. Scenario must go red.
+- **Why:** CPSC and NFPA measure to the building. Checking openings alone would stay silent here.
+
+## C12 — An exhaust that points toward the building is flagged
+
+- **Input:** unit at pose B, outside the envelope; turn it through normal input until the exhaust points at the building, then turn it away.
+- **Expected:** the exhaust line is flagged within 1 s of the angle to the nearest building surface reaching 90° or less, and the flag clears within 1 s of turning away. Turned away, it shows nothing affirmative (C8 still holds).
+- **Scenario:** `c12-exhaust-toward-building`
+- **Mutation:** ignore the heading and always treat the exhaust as pointing away. Scenario must go red.
+- **Note:** the user sets the exhaust direction; the Lens does not detect it, and the UI says so.
+
 ---
 
 ## Coverage statement (write this honestly, it goes in the README)
@@ -94,6 +111,7 @@ Not covered by automated tests — fill in as the build lands:
 
 - Whether the tone is pleasant or alarming to a real person
 - Real-size legibility on an actual SPECS display at arm's length
+- Whether the user set the exhaust direction to match the real machine
 - Whether 20 ft "feels" right in a real compound, as opposed to a preview environment
 - Anything requiring the camera: no real generator or opening was ever recognised; recognition is out of scope for the preview by the organisers' own guidance
 

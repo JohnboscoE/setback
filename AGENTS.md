@@ -6,7 +6,7 @@ If anything in this file conflicts with a suggestion you are about to make, this
 
 ## What this project is
 
-**Setback** is a Lens for Snap SPECS that checks **where a petrol generator is about to be placed** relative to the openings of the building beside it. It draws the clearance envelope at real size on the ground and up the wall, marks any window, door or vent that falls inside it, and raises a tone as an opening enters the envelope so the warning survives a 32×37° field of view.
+**Setback** is a Lens for Snap SPECS that checks **where a petrol generator is about to be placed** relative to the building beside it. It draws the 20 ft clearance envelope at real size on the ground and up the wall, marks any part of the building that falls inside it, with windows, doors and vents marked as the acute hazard, and flags an exhaust that points toward the building. It raises a tone as the building enters the envelope, so the warning survives a 32×37° field of view.
 
 - Hackathon: **Learn AR with SPECS, Round 3** (Devpost × Snap)
 - Deadline: **25 Jan 2027, 5:00 pm EST**. Target submission: **18 Jan 2027**, leaving a week of edit margin.
@@ -29,7 +29,7 @@ If anything in this file conflicts with a suggestion you are about to make, this
 
 ## Environment
 
-- Windows 11, Git Bash or WSL.
+- **Windows 11**, Git Bash or WSL. This is settled — do not ask again. Confirm only that audio output works, since criterion C5 is a measured sound test and cannot be run on a machine with no sound device.
 - **Lens Studio 5.25.x — pinned.** Do not upgrade. 5.26.0 shipped 22 Dec 2026 and changes Interactive Preview behaviour for SPECS projects. A Lens Studio project cannot be downgraded; a newer project will not open in an older version. Documented fallback if 5.25.x cannot sign in to the developer platform: **5.23.2**.
 - Node.js and Git on PATH. Lens Studio MCP server connected. CLAD plugin installed. Skill pack: `npx skills add challengepost/learn-specs --all -y`.
 - LEAF installs as a single `Leaf` package from the Asset Library.
@@ -45,7 +45,7 @@ No product code until **Q1, Q2, Q3 and Q5** of `devpost/day1-probe.md` have writ
 2. **Run `plan-lens`.** Feed it the decided build plus `harm-and-limits.md` and `done-criteria.md` so the brief it writes agrees with them. Commit `devpost/design-brief.md`.
 3. **Scene and envelope.** World Mesh, Device Tracking (World), envelope at the radius resolved by Q6.
 4. **Openings.** Detected via semantic hit test if Q1 resolved positive; otherwise placed and labelled as simulated.
-5. **One criterion at a time**, in order C1 → C10. For each: implement, write its LEAF scenario, run the named mutation, confirm red, restore, commit.
+5. **One criterion at a time**, in order C1, C2, C3, C11, C12, then C4 → C10. For each: implement, write its LEAF scenario, run the named mutation, confirm red, restore, commit.
 6. **Audio.** Enable position and distance effects explicitly, then measure C5 and record the figure.
 7. **Design pass** against the field-of-view constraints. Dated, and never cut — see below.
 8. **Record the demo** against the working build, early enough to re-shoot.
@@ -56,6 +56,11 @@ No product code until **Q1, Q2, Q3 and Q5** of `devpost/day1-probe.md` have writ
 
 1. **Never invent a number.** No clearance distance, dB figure, measurement, incident detail or citation that has not been retrieved from a named source. Where a figure is needed before it exists, leave `⟦VERIFY⟧` plus the method for getting it, and add the marker to the freeze-checklist grep the same day. Never a plausible placeholder.
 2. **The Lens never affirms safety.** No green zone, no "safe", no tick, no affirmative placement recommendation, in any state. Absence of a detected violation is shown as absence, never as approval. Unscanned surface reads as unknown, not clear. If a change you are about to make adds a reassuring state, do not make it — this rule exists because a wrong green badge can kill a household. See `harm-and-limits.md`.
+   **The 20 ft boundary is always drawn**, as a thin measured line — it is a measurement, not an approval. Never fill, shade, colour or label the clear side of it. Violations are marked on top of the boundary, never signalled by whether the boundary appears.
+   **Violation rule (Q6, decided 26 Dec 2026):** any building surface within 6.1 m (20 ft) of the unit. CPSC and NFPA both measure to the building. An opening is part of the building, so the opening distances from CPSC, NFPA and CDC are covered too. Openings inside the envelope are additionally marked as the acute hazard.
+   **Exhaust direction (decided 26 Dec 2026):** the user sets which way the exhaust points; the Lens does not detect it. It is flagged when the angle between the exhaust heading and the direction to the nearest building surface is 90° or less, which is the plain meaning of "not pointed away". Do not add a narrower angle: no source gives one. An exhaust that points away gets no mark and no praise.
+   **20 ft is not the strictest figure.** NIST advises 25 ft (7.6 m) from the home. Never call 20 ft the strictest or the safe distance; the limits line in C9 names both.
+   **Expect most real compounds to fail this test everywhere.** That is a true result, not a bug, and the Lens must not soften it. But the demo environment chosen in Q2/Q3 must contain a placement that clears the boundary, or the video has nothing to show but red.
 3. **No scenario sets the state it asserts on.** Every state change in a LEAF scenario comes from SIK input (click stands in for pinch in Interactive Preview) or from moving the unit or head pose. A scenario that calls a handler directly or writes `violationActive` itself proves nothing.
 4. **Every scenario must have been seen to fail.** For each criterion, run its named mutation, confirm the scenario goes red, then restore. A test that has never failed is not a test. CLAD loops until tests pass, which means a suite it also wrote will converge on green — the mutation step is the only defence.
 5. **Label anything mocked**, in code, UI, README and video, in the same words. Mocked camera recognition and placed openings are expected and allowed; undeclared mock data presented as live is the one unrecoverable submission error.

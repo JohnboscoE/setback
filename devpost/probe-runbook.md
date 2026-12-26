@@ -94,11 +94,13 @@ Start with **Sunlit Outdoor**. [Another project's capture](https://github.com/iA
 
 A label only counts if it sits on a real opening. Walk to the logged position and look.
 
+Also check that the building front logs `mesh Wall`. The 20 ft test measures to the building, so it still works if Q1 is no, but it has to tell a wall from the ground and other objects.
+
 **The limit:** Snap's [World Mesh page](https://docs.lensstudio.com/develop/capabilities/ar/world/world-mesh-and-depth-texture) ties window and door labels to devices with LiDAR, but also says "In Lens Studio, classification data is always provided." So a yes in the preview is not a yes on the glasses, and any "detects real openings" claim has to say "in the Lens Studio preview".
 
 ### What the log means for Q3
 
-- **It fits** if some room has both spots: an opening within 609.6 cm at spot A, and nothing within 609.6 cm at spot B. C1 to C3 need both.
+- **It fits** if some room has both spots: an opening within 609.6 cm at spot A, and nothing within 609.6 cm at spot B. C1 to C3 need both. C11 also needs a stretch of wall with no opening within 609.6 cm.
 - **It doesn't fit** if every room is smaller than that. The video then has to show a labelled scaled view, or a different room.
 - **`hit nothing` means unknown, not clear.** On SPECS the mesh comes from depth [about 0.5 m to 5 m away](https://docs.lensstudio.com/develop/foundation/physics/physics-component), which is less than the 6.1 m radius. The Lens can't see the whole envelope from one standing point, so look at walls from closer before trusting spot B.
 
