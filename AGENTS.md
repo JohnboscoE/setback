@@ -18,7 +18,7 @@ If anything in this file conflicts with a suggestion you are about to make, this
 | Path | State |
 |---|---|
 | `AGENTS.md` | Done |
-| `devpost/day1-probe.md` | Written, **answers not filled in** |
+| `devpost/day1-probe.md` | Q6 answered, Q7 and Q8 partly answered, **Q1–Q5 open** |
 | `devpost/done-criteria.md` | Written, no scenarios implemented |
 | `devpost/harm-and-limits.md` | Done |
 | `devpost/design-brief.md` | Not started — `plan-lens` writes it |
