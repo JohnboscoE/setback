@@ -19,6 +19,7 @@ If anything in this file conflicts with a suggestion you are about to make, this
 |---|---|
 | `AGENTS.md` | Done |
 | `devpost/day1-probe.md` | Q6 answered, Q7 and Q8 partly answered, **Q1–Q5 open** |
+| `devpost/probe-runbook.md` | Written. Scripts type-checked and simulated, **not yet run in Lens Studio** |
 | `devpost/done-criteria.md` | Written, no scenarios implemented |
 | `devpost/harm-and-limits.md` | Done |
 | `devpost/design-brief.md` | Not started — `plan-lens` writes it |

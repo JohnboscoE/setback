@@ -3,7 +3,7 @@
 Every unknown that would change the design, settled **before** product code.
 Write each answer back into `devpost/design-brief.md` the day it is resolved.
 
-Target: all of Q1–Q7 answered in one session. No product code until Q1, Q2, Q3 and Q5 have answers.
+Target: all of Q1–Q7 answered in one session. No product code until Q1, Q2, Q3 and Q5 have answers. Step-by-step instructions are in [probe-runbook.md](probe-runbook.md).
 
 | # | Question | Why it matters | How to resolve | Changes | Answer |
 |---|---|---|---|---|---|
